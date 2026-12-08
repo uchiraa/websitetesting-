@@ -1,0 +1,136 @@
+<!-- Search Modal -->
+<div class="modal fade" id="templatemo_search" tabindex="-1" aria-labelledby="searchModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content shadow-lg rounded-5 border-0">
+      <div class="modal-header border-0 p-4">
+        <h5 class="modal-title fw-bold text-dark" id="searchModalLabel">Search Products</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body px-4 pb-4">
+        <form method="get">
+          <div class="input-group input-group-lg">
+            <input type="text" name="q" class="form-control rounded-start-pill border-end-0" placeholder="Search for products..." />
+            <button type="submit" class="btn btn-dark rounded-end-pill px-4">
+              <i class="fas fa-search"></i>
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+<section class="py-5 bg-light">
+  <div class="container">
+    <div class="row align-items-center g-5">
+      <div class="col-lg-6">
+        <img src="./assets/iamges/design.webp" alt="About" class="img-fluid rounded-4 shadow" />
+      </div>
+      <div class="col-lg-6">
+        <h2 class="fw-bold mb-4 text-primary">About Us</h2>
+        <p class="text-muted fs-5">
+          <strong>ASUS</strong>,a global technology leader, has been shaping the future of computing since its founding in 1989 in Taiwan. Renowned for innovation, quality, and performance, ASUS delivers cutting-edge solutions across laptops, desktops, motherboards, graphics cards, gaming gear, and AI-driven technologies — trusted by creators, gamers, and professionals worldwide.
+        </p>
+        <p class="text-muted">
+         We believe in the power of technology to empower creativity, enhance productivity, and connect people to what matters — seamlessly, securely, and beautifully.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- Floating AI Chat Trigger Button -->
+<div
+  id="ai-chat-bubble"
+  class="ai-chat-bubble pulsed-glow"
+  (click)="toggleAIChat()"
+  [class.active]="isOpen">
+  <div class="ai-icon-wrapper">
+    <i class="fas" [ngClass]="isOpen ? 'fa-times' : 'fa-robot'"></i>
+    <span class="ai-status-dot" *ngIf="!isOpen"></span>
+  </div>
+</div>
+
+<!-- AI Chat Window -->
+<div class="ai-chat-window" *ngIf="isOpen">
+  <!-- Header -->
+  <div class="ai-chat-header d-flex align-items-center justify-content-between">
+    <div class="d-flex align-items-center gap-2">
+      <div class="ai-avatar-glow">
+        <i class="fas fa-headset text-white"></i>
+      </div>
+      <div>
+        <h6 class="mb-0 text-white fw-bold">ROG AI Assistant</h6>
+        <small class="text-success-light">Online & Ready</small>
+      </div>
+    </div>
+    <button type="button" class="btn-close btn-close-white btn-sm" (click)="toggleAIChat()"></button>
+  </div>
+
+  <!-- Messages Body -->
+  <div class="ai-chat-body" #scrollContainer>
+    <div
+      *ngFor="let msg of messages"
+      [ngClass]="['ai-message', msg.sender === 'user' ? 'user' : 'system']">
+      <p class="mb-0" [innerHTML]="msg.text"></p>
+    </div>
+  </div>
+
+  <!-- Footer Input -->
+  <div class="ai-chat-footer">
+    <div class="input-group">
+      <input
+        type="text"
+        class="form-control"
+        placeholder="Ask about specs, laptops..."
+        [(ngModel)]="userInput"
+        (keyup.enter)="sendAIMessage()">
+      <button class="btn btn-danger" type="button" (click)="sendAIMessage()">
+        <i class="fas fa-paper-plane"></i>
+      </button>
+    </div>
+  </div>
+</div>
+<section class="py-5">
+  <div class="container">
+    <div class="text-center mb-5">
+      <h2 class="fw-bold">Our Services</h2>
+      <p class="text-muted">Premium services designed to enhance your experience</p>
+    </div>
+    <div class="row g-4">
+      <!-- Delivery -->
+      <div class="col-md-6 col-lg-3">
+        <div class="card h-100 border-0 shadow-sm hover-shadow rounded-4 text-center p-4 transition">
+          <div class="text-primary fs-2 mb-3"><i class="fas fa-shipping-fast"></i></div>
+          <h5 class="fw-semibold mb-2">Fast Delivery</h5>
+          <p class="text-muted small">Get your order delivered quickly and safely nationwide.</p>
+        </div>
+      </div>
+
+      <!-- Return -->
+      <div class="col-md-6 col-lg-3">
+        <div class="card h-100 border-0 shadow-sm hover-shadow rounded-4 text-center p-4 transition">
+          <div class="text-success fs-2 mb-3"><i class="fas fa-exchange-alt"></i></div>
+          <h5 class="fw-semibold mb-2">Easy Returns</h5>
+          <p class="text-muted small">We offer simple return policies for your peace of mind.</p>
+        </div>
+      </div>
+
+      <!-- Promotion -->
+      <div class="col-md-6 col-lg-3">
+        <div class="card h-100 border-0 shadow-sm hover-shadow rounded-4 text-center p-4 transition">
+          <div class="text-warning fs-2 mb-3"><i class="fas fa-tags"></i></div>
+          <h5 class="fw-semibold mb-2">Exclusive Deals</h5>
+          <p class="text-muted small">Access limited-time offers and member-only promotions.</p>
+        </div>
+      </div>
+
+      <!-- 24/7 Support -->
+      <div class="col-md-6 col-lg-3">
+        <div class="card h-100 border-0 shadow-sm hover-shadow rounded-4 text-center p-4 transition">
+          <div class="text-danger fs-2 mb-3"><i class="fas fa-headset"></i></div>
+          <h5 class="fw-semibold mb-2">24/7 Support</h5>
+          <p class="text-muted small">Our support team is here for you — any time, any day.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

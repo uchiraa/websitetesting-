@@ -1,0 +1,65 @@
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+<div class="container py-4">
+  <div class="row">
+    <!-- Left Half: Thumbnails and Main Image -->
+    <div class="col-md-6 d-flex">
+      <!-- Thumbnails -->
+      <div class="d-flex flex-column me-3" role="tablist" aria-label="Select product image">
+        <button type="button" class="btn p-0 mb-2 border rounded" (click)="changeImage('./assets/iamges/asus/a.webp')">
+          <img src="./assets/iamges/asus/a.webp" alt="Front view" class="img-thumbnail" width="80" height="107" loading="lazy">
+        </button>
+        <button type="button" class="btn p-0 mb-2 border rounded" (click)="changeImage('./assets/iamges/asus/b.webp')">
+          <img src="./assets/iamges/asus/b.webp" alt="Rear view" class="img-thumbnail" width="80" height="107" loading="lazy">
+        </button>
+        <button type="button" class="btn p-0 mb-2 border rounded" (click)="changeImage('./assets/iamges/asus/c.webp')">
+          <img src="./assets/iamges/asus/c.webp" alt="Side view" class="img-thumbnail" width="80" height="107" loading="lazy">
+        </button>
+        <button type="button" class="btn p-0 border rounded" (click)="changeImage('./assets/iamges/asus/d.webp')">
+          <img src="./assets/iamges/asus/d.webp" alt="Lifestyle photo" class="img-thumbnail" width="80" height="107" loading="lazy">
+        </button>
+      </div>
+
+      <!-- Main Image -->
+      <!-- Main Image -->
+      <div>
+        <img [src]="mainImage" alt="Main product" class="img-fluid border rounded shadow" style="max-height: 500px;">
+      </div>
+    </div>
+
+    <!-- Right Half: Product Info -->
+    <div class="col-md-6">
+      <div class="card p-4">
+        <h1 class="h4 d-flex justify-content-between align-items-center">
+          Asus Rog strick
+          <button class="btn btn-sm btn-light" aria-label="Share this product">
+            <i class="fa fa-share"></i>
+            <span class="visually-hidden">Share product</span>
+          </button>
+        </h1>
+        <p>Gaming on my ASUS ROG has completely changed the way I play. The graphics are crisp, the response time is lightning-fast, and the cooling system keeps everything running smoothly, even during intense sessions. It’s not</p>
+        <h3>Price:</h3>
+        <h4>$1200.00</h4>
+
+        <div class="d-grid gap-2 mt-4">
+          <a href="check.html">
+            <button class="btn btn-danger" onclick="addToCart()" id="addToCartBtn">
+              Add to Cart
+            </button>
+          </a>
+          <a href="check.html">
+            <button class="btn btn-danger" onclick="addToCart()" id="buytBtn">
+              BUY IT NOW
+            </button>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<script>
+        function chnageImgSrc(src) {
+            document.querySelector('./assets/iamges/asus').src = src;
+        }
+</script>

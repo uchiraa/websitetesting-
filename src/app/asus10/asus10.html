@@ -1,0 +1,52 @@
+<div class="container py-4">
+  <div class="row">
+    <!-- Left Half -->
+    <div class="col-md-6 d-flex">
+      <!-- Thumbnails -->
+      <div class="d-flex flex-column me-3">
+        <button type="button" class="btn p-0 mb-2 border rounded" (click)="changeImage('store/public/assets/iamges/asus10/asus10 (1).webp')">
+          <img src="store/public/assets/iamges/asus10/asus10 (1).webp" class="img-thumbnail" width="80" height="107">
+        </button>
+        <button type="button" class="btn p-0 mb-2 border rounded" (click)="changeImage('store/public/assets/iamges/asus10/asus10 (2).webp')">
+          <img src="store/public/assets/iamges/asus10/asus10 (2).webp" class="img-thumbnail" width="80" height="107">
+        </button>
+        <button type="button" class="btn p-0 mb-2 border rounded" (click)="changeImage('store/public/assets/iamges/asus10/asus10 (3).webp')">
+          <img src="store/public/assets/iamges/asus10/asus10 (3).webp" class="img-thumbnail" width="80" height="107">
+        </button>
+        <button type="button" class="btn p-0 border rounded" (click)="changeImage('store/public/assets/iamges/asus10/asus10 (4).webp')">
+          <img src="store/public/assets/iamges/asus10/asus10 (4).webp" class="img-thumbnail" width="80" height="107">
+        </button>
+      </div>
+
+      <!-- Main Image -->
+      <div>
+        <img [src]="mainImage" alt="Main product" class="img-fluid border rounded shadow" style="max-height: 500px;">
+      </div>
+    </div>
+
+    <!-- Right Half -->
+    <div class="col-md-6">
+      <div class="card p-4">
+        <h1 class="h4 d-flex justify-content-between align-items-center">
+          Asus ROG Strix
+          <button class="btn btn-sm btn-light">
+            <i class="fa fa-share"></i>
+          </button>
+        </h1>
+        <p>
+          The ASUS ROG Strix delivers incredible performance for creators and gamers alike.
+        </p>
+        <h3>Price:</h3>
+        <h4>$5339.00</h4>
+        <div class="d-grid gap-2 mt-4">
+    <button class="btn btn-danger" (click)="addToCart()">
+    Add to Cart
+    </button>
+    <button class="btn btn-danger" (click)="buyNow()">
+         BUY IT NOW
+      </button>
+    </div>
+      </div>
+    </div>
+  </div>
+</div>

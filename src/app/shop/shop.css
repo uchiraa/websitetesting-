@@ -1,0 +1,268 @@
+
+/* Remove card borders */
+.card.product-wap,
+.card.product-wap .card {
+  border: none !important;
+  box-shadow: none;
+  overflow: hidden; /* Prevent content overflow */
+  position: relative;
+}
+
+/* Initial animation for cards (fade + slide) */
+.card.product-wap {
+  opacity: 0;
+  transform: translateY(30px) scale(1);
+  animation: fadeSlideUp 0.8s ease forwards;
+  transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+
+/* Animation delay for stagger effect */
+.card.product-wap:nth-child(1) { animation-delay: 0.1s; }
+.card.product-wap:nth-child(2) { animation-delay: 0.2s; }
+.card.product-wap:nth-child(3) { animation-delay: 0.3s; }
+.card.product-wap:nth-child(4) { animation-delay: 0.4s; }
+
+/* Card hover: lift slightly with shadow */
+.card.product-wap:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 25px 50px rgba(0, 0, 0, 0.6); /* Darker shadow */
+  z-index: 10;
+}
+
+/* Dark overlay on hover */
+.card.product-wap .card-img-overlay {
+  background: rgba(0, 0, 0, 0.5); /* Dark overlay */
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Show overlay and button when hovered */
+.card.product-wap:hover .card-img-overlay {
+  opacity: 1;
+}
+
+/* Hide button initially */
+.card-img-overlay .btn {
+  opacity: 0;
+  transform: translateY(15px);
+  transition: all 0.4s ease;
+}
+
+/* Show button on hover */
+.card.product-wap:hover .card-img-overlay .btn {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Image transition for smoothness */
+.card.product-wap img {
+  transition: transform 0.4s ease;
+}
+
+/* Optional: Slight zoom effect for image */
+.card.product-wap:hover img {
+  transform: scale(1.1);
+}
+
+/* Keyframes for initial load animation */
+@keyframes fadeSlideUp {
+  0% {
+    opacity: 0;
+    transform: translateY(30px) scale(0.95);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+/* pb-3 */
+/* === Category Title === */
+h1.h2 {
+  font-weight: 700;
+  color: #212529;
+  margin-bottom: 20px;
+}
+
+/* === Category List === */
+.templatemo-accordion {
+  padding: 0;
+  margin: 0;
+}
+
+.templatemo-accordion li {
+  list-style: none;
+  margin-bottom: 10px;
+}
+
+/* === Category Buttons (links) === */
+.templatemo-accordion a {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #ffffff;
+  color: #212529;
+  border: 2px solid #dc3545;
+  border-radius: 10px;
+  padding: 12px 18px;
+  font-weight: 600;
+  transition: all 0.3s ease;
+  text-decoration: none;
+  box-shadow: 0 4px 10px rgba(220, 53, 69, 0.1);
+}
+
+/* === Hover Effect === */
+.templatemo-accordion a:hover {
+  background: #dc3545;
+  color: #fff;
+  transform: translateY(-3px);
+  box-shadow: 0 6px 15px rgba(220, 53, 69, 0.4);
+}
+
+/* === Active/Focus Effect === */
+.templatemo-accordion a:focus,
+.templatemo-accordion a:active {
+  background: #c82333;
+  color: #fff;
+  box-shadow: 0 0 0 3px rgba(220, 53, 69, 0.3);
+}
+
+/* === Responsive Adjustment === */
+@media (max-width: 768px) {
+  .templatemo-accordion a {
+    font-size: 14px;
+    padding: 10px 15px;
+  }
+}
+/* AI Chat Bubble & Keyframe Pulsing Glow */
+.ai-chat-bubble {
+  position: fixed;
+  bottom: 30px;
+  right: 30px;
+  width: 60px;
+  height: 60px;
+  background: linear-gradient(135deg, #dc3545 0%, #111116 100%);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24px;
+  color: white;
+  cursor: pointer;
+  z-index: 1050;
+  box-shadow: 0 4px 15px rgba(220, 53, 69, 0.4);
+  transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.ai-chat-bubble:hover {
+  transform: scale(1.1);
+}
+
+.ai-chat-bubble.active {
+  transform: scale(0.9) rotate(90deg);
+  background: #212529;
+}
+
+.ai-icon-wrapper {
+  position: relative;
+}
+
+.ai-status-dot {
+  position: absolute;
+  top: -2px;
+  right: -2px;
+  width: 10px;
+  height: 10px;
+  background-color: #0dfd94;
+  border-radius: 50%;
+  border: 2px solid #fff;
+}
+
+@keyframes aiPulse {
+  0% { box-shadow: 0 0 0 0 rgba(220, 53, 69, 0.7); }
+  70% { box-shadow: 0 0 0 15px rgba(220, 53, 69, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(220, 53, 69, 0); }
+}
+
+.pulsed-glow {
+  animation: aiPulse 2s infinite;
+}
+
+/* Chat Layout Box Component */
+.ai-chat-window {
+  position: fixed;
+  bottom: 105px;
+  right: 30px;
+  width: 350px;
+  height: 450px;
+  background-color: #ffffff;
+  border-radius: 16px;
+  box-shadow: 0 10px 35px rgba(0,0,0,0.2);
+  display: flex;
+  flex-direction: column;
+  z-index: 1050;
+  overflow: hidden;
+  animation: slideUp 0.25s ease-out;
+}
+
+@keyframes slideUp {
+  from { transform: translateY(20px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+.ai-chat-header {
+  background: linear-gradient(135deg, #111116 0%, #dc3545 100%);
+  padding: 15px;
+  color: white;
+}
+
+.ai-avatar-glow {
+  background: rgba(255, 255, 255, 0.15);
+  padding: 8px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.text-success-light {
+  color: #0dfd94;
+  font-size: 11px;
+}
+
+.ai-chat-body {
+  flex: 1;
+  padding: 15px;
+  background-color: #f8f9fa;
+  overflow-y: auto;
+}
+
+.ai-message {
+  margin-bottom: 12px;
+  max-width: 80%;
+  padding: 10px 14px;
+  border-radius: 14px;
+  font-size: 14px;
+  line-height: 1.45;
+}
+
+.ai-message.system {
+  background-color: #e9ecef;
+  color: #212529;
+  border-bottom-left-radius: 2px;
+}
+
+.ai-message.user {
+  background-color: #dc3545;
+  color: white;
+  margin-left: auto;
+  border-bottom-right-radius: 2px;
+}
+
+.ai-chat-footer {
+  padding: 12px;
+  background-color: #ffffff;
+  border-top: 1px solid #dee2e6;
+}
